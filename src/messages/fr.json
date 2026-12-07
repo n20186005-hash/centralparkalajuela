@@ -244,6 +244,7 @@
   "basicInfo": {
     "title": "Informations essentielles",
     "items": [
+      { "icon": "location", "label": "Gestion du parc", "value": "Municipalidad de Alajuela" },
       {
         "icon": "time",
         "label": "Horaires",

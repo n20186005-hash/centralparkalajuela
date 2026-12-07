@@ -1,3 +1,6 @@
+import Reviews from '@/components/Reviews';
+import TransportSection from '@/components/TransportSection';
+import BasicInfo from '@/components/BasicInfo';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
 import type { Metadata } from 'next';
 import TopicTopBar from '@/components/TopicTopBar';
@@ -9,13 +12,17 @@ import Legends from '@/components/Legends';
 import Gallery from '@/components/Gallery';
 import { topicMetadata, buildTopicBreadcrumb } from '@/lib/topic-seo';
 
-const PATH = '/que-hacer-cerca';
+import { attractionPath, attractions, getNearbyRoute, nearbyPath, type NearbyLocale } from '@/lib/nearby';
+import { nearbyRoutes } from '@/lib/nearby-routes';
+import { nearbyLabels } from '@/lib/nearby-labels';
+
+const PATH = nearbyPath;
 const KEY = 'queHacerCerca';
 
 export async function generateMetadata({
   params,
 }: {
-  params: Promise<{ locale: string }>;
+  params: Promise<{ locale: NearbyLocale }>;
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'topics' });
@@ -25,7 +32,7 @@ export async function generateMetadata({
 export default async function CercaPage({
   params,
 }: {
-  params: Promise<{ locale: string }>;
+  params: Promise<{ locale: NearbyLocale }>;
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
@@ -64,11 +71,34 @@ export default async function CercaPage({
           </p>
         </div>
 
+        <section className="mx-auto max-w-5xl px-4 pb-8 sm:px-6">
+          <h2 className="font-display mb-4 text-2xl font-bold">{nearbyLabels[locale].directory}</h2>
+          {nearbyRoutes.map(({ id, visits }) => (
+            <section key={id} id={id} className="mt-6">
+              <h3 className="font-display text-xl font-semibold">{visits[locale][0]}</h3>
+              <p className="my-3 max-w-3xl text-sm leading-relaxed">{visits[locale][1]}</p>
+              <ul className="grid gap-4 sm:grid-cols-2">
+                {attractions.filter((place) => getNearbyRoute(place) === id).map((place) => (
+                  <li key={place.slug} className="rounded-lg border p-4" style={{ background: 'var(--card-bg)', borderColor: 'var(--border-color)' }}>
+                    <a href={`/${locale}${attractionPath(place.slug)}`} className="font-semibold underline" style={{ color: 'var(--accent)' }}>
+                      {place.visits[locale][0]}
+                    </a>
+                    <p className="mt-2 text-sm">{place.visits[locale][1]}</p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </section>
+
+        <BasicInfo />
         <RouteSection />
         <HistoryTimeline />
         <Wildlife />
         <Legends />
         <Gallery />
+        <TransportSection />
+        <Reviews />
       </main>
       <Footer />
     </>

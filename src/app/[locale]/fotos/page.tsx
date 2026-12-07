@@ -1,3 +1,6 @@
+import Reviews from '@/components/Reviews';
+import TransportSection from '@/components/TransportSection';
+import BasicInfo from '@/components/BasicInfo';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
 import type { Metadata } from 'next';
 import TopicTopBar from '@/components/TopicTopBar';
@@ -60,7 +63,10 @@ export default async function FotosPage({
           </p>
         </div>
 
+        <BasicInfo />
         <Gallery />
+        <TransportSection />
+        <Reviews />
       </main>
       <Footer />
     </>

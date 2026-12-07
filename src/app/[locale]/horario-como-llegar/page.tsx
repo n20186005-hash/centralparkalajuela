@@ -1,3 +1,5 @@
+import Reviews from '@/components/Reviews';
+import BasicInfo from '@/components/BasicInfo';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
 import type { Metadata } from 'next';
 import TopicTopBar from '@/components/TopicTopBar';
@@ -63,9 +65,11 @@ export default async function HorarioPage({
           </p>
         </div>
 
+        <BasicInfo />
         <HoursSection />
         <TicketsSection />
         <TransportSection />
+        <Reviews />
         <MapEmbed />
       </main>
       <Footer />

@@ -11,7 +11,7 @@ const labels: Record<string, string> = {
   fr: 'Français',
 };
 
-export default function LanguageToggle() {
+export default function LanguageToggle({ detailPath }: { detailPath?: string }) {
   const locale = useLocale();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -54,7 +54,17 @@ export default function LanguageToggle() {
           className="absolute right-0 mt-2 w-40 rounded-lg shadow-lg overflow-hidden z-50 flex flex-col"
           style={{ background: 'var(--card-bg)', border: '1px solid var(--border-color)' }}
         >
-          {routing.locales.map((loc) => (
+          {routing.locales.map((loc) => detailPath ? (
+            <a
+              key={loc}
+              href={`/${loc}${detailPath}`}
+              lang={loc}
+              className="w-full px-4 py-2.5 text-sm"
+              aria-current={loc === locale ? 'page' : undefined}
+            >
+              {labels[loc]}
+            </a>
+          ) : (
             <Link
               key={loc}
               href={pathname || '/'}

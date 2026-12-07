@@ -240,6 +240,7 @@
   "basicInfo": {
     "title": "基础信息",
     "items": [
+      { "icon": "location", "label": "公园管理主体", "value": "Municipalidad de Alajuela" },
       {
         "icon": "time",
         "label": "开放时间",

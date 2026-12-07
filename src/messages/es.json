@@ -242,6 +242,7 @@
   "basicInfo": {
     "title": "Información Básica",
     "items": [
+      { "icon": "location", "label": "Gestión del parque", "value": "Municipalidad de Alajuela" },
       {
         "icon": "time",
         "label": "Horario",

@@ -3,7 +3,7 @@
 import { useLocale } from 'next-intl';
 import LanguageToggle from './LanguageToggle';
 
-export default function TopicTopBar() {
+export default function TopicTopBar({ detailPath }: { detailPath?: string }) {
   const locale = useLocale();
   return (
     <header
@@ -18,7 +18,7 @@ export default function TopicTopBar() {
         >
           Central Park Alajuela
         </a>
-        <LanguageToggle />
+        <LanguageToggle detailPath={detailPath} />
       </div>
     </header>
   );

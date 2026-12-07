@@ -1,3 +1,5 @@
+import NearbyLinks from '@/components/NearbyLinks';
+import type { NearbyLocale } from '@/lib/nearby';
 import { setRequestLocale } from 'next-intl/server';
 import Header from '@/components/Header';
 import Hero from '@/components/Hero';
@@ -25,7 +27,7 @@ import { fetchWeather } from '@/lib/weather';
 export default async function HomePage({
   params,
 }: {
-  params: Promise<{ locale: string }>;
+  params: Promise<{ locale: NearbyLocale }>;
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
@@ -49,6 +51,7 @@ export default async function HomePage({
         <TicketsSection />
         <TransportSection />
         <TopicLinks />
+        <NearbyLinks locale={locale} />
         <Layover />
         <Gallery />
         <Reviews />

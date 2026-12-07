@@ -241,6 +241,7 @@
   "basicInfo": {
     "title": "Basic Info",
     "items": [
+      { "icon": "location", "label": "Park management", "value": "Municipalidad de Alajuela" },
       {
         "icon": "time",
         "label": "Hours",
