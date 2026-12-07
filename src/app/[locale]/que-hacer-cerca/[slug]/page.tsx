@@ -7,7 +7,7 @@ import TopicTopBar from '@/components/TopicTopBar';
 import { attractionMap, attractionPath, attractions, getNearbyRoute, nearbyPath, photoSource, type NearbyLocale } from '@/lib/nearby';
 import { nearbyRoutes } from '@/lib/nearby-routes';
 import { editorialLabels, managementContext, nearbyEditorial } from '@/lib/nearby-editorial';
-import { nearbyPractical, nearbyStay, practicalLabels } from '@/lib/nearby-practical';
+import { nearbyExtraFAQ, nearbyPractical, nearbyStay, practicalLabels } from '@/lib/nearby-practical';
 import { nearbyLabels } from '@/lib/nearby-labels';
 import { SITE } from '@/lib/site';
 import { topicHreflang } from '@/lib/topic-seo';
@@ -52,7 +52,7 @@ export default async function AttractionPage({ params }: Props) {
   const context = managementContext[slug]?.[locale];
   const practical = practicalLabels[locale];
   const [type, hours, fees, notice] = nearbyPractical[slug][locale];
-  const faq = [[question, answer], [copy.access, access], [copy.arrive, approach], [copy.see, features], [copy.photo, photoTip], [practical.charge, fees], [practical.prepare, notice]];
+  const faq = [[question, answer], [copy.access, access], [copy.arrive, approach], [copy.see, features], [copy.photo, photoTip], [practical.charge, fees], [practical.prepare, notice], nearbyExtraFAQ[slug][locale]];
   const routeId = getNearbyRoute(place);
   const route = nearbyRoutes.find(({ id }) => id === routeId);
   const directory = `/${locale}${nearbyPath}`;
@@ -95,7 +95,7 @@ export default async function AttractionPage({ params }: Props) {
             {(slug === 'ermita-el-llano' || slug === 'volcan-poas') && <span>{copy.olderPhoto} · </span>}<a href={photoSource(place)} className="underline">{labels.credit}</a></figcaption>
         </figure>
         <GuideSection title={`${practical.explore} ${name}`}>
-          <p>{approach} {features}</p>
+          <p>{description} {approach}</p>
         </GuideSection>
         <GuideSection title={labels.tips}>
           <p>{highlight}</p>
@@ -105,7 +105,7 @@ export default async function AttractionPage({ params }: Props) {
         </GuideSection>
         <section className="mt-8 rounded-2xl border p-5 sm:p-6" style={{ background: 'var(--card-bg)', borderColor: 'var(--border-color)' }}>
           <h2 className="font-display text-2xl font-semibold">{copy.about} {name}</h2>
-          {place.operator && <p className="mt-3"><strong>{labels.operator}</strong> · {place.operator}</p>}
+          {place.operator && <p className="mt-3"><strong>{labels.operator}</strong> · <span lang="es">{place.operator}</span></p>}
           {context && <p className="mt-3 leading-relaxed">{context}</p>}
           <p className="mt-3 leading-relaxed">{history} {access}</p>
           <a className="mt-3 inline-block text-sm underline" href={place.managementSource ?? place.source}>{labels.source}</a>
@@ -113,9 +113,9 @@ export default async function AttractionPage({ params }: Props) {
         <GuideSection title={labels.info}>
           <table className="w-full text-left text-sm" style={{ background: 'var(--card-bg)' }}>
             <tbody>
-              {[[practical.type, type], [labels.location, location], [practical.hours, hours], [practical.fees, fees]].map(([label, value]) => (
+              {[[practical.type, type], [labels.location, location], [practical.hours, hours], [practical.fees, fees], ...(place.operator ? [[labels.operator, place.operator]] : [])].map(([label, value]) => (
                 <tr key={label} className="border-b" style={{ borderColor: 'var(--border-color)' }}>
-                  <th scope="row" className="p-3 align-top font-medium">{label}</th><td className="p-3">{value}</td>
+                  <th scope="row" className="p-3 align-top font-medium">{label}</th><td className="p-3" lang={label === labels.operator ? "es" : undefined}>{value}</td>
                 </tr>
               ))}
             </tbody>
@@ -136,7 +136,6 @@ export default async function AttractionPage({ params }: Props) {
         </GuideSection>
         <GuideSection title={copy.history}>
           <p>{history}</p>
-          <p className="mt-2">{features}</p>
         </GuideSection>
         <section className="mt-8">
           <h2 className="font-display text-2xl font-semibold">{copy.route}</h2>

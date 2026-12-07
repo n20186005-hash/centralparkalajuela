@@ -1,9 +1,10 @@
 import { useTranslations } from 'next-intl';
+import { localizedSiteName } from '@/lib/site-language';
 import { useLocale } from 'next-intl';
 
 export default function Footer() {
   const t = useTranslations('footer');
-  const locale = useLocale();
+  const locale = useLocale() as keyof typeof localizedSiteName;
   const prefix = `/${locale}`;
 
   const officialLinksObj = t.raw('officialLinks') as Record<string, { name: string; url: string }>;
@@ -18,7 +19,7 @@ export default function Footer() {
         <div className="flex flex-col sm:flex-row justify-between items-start gap-8 mb-8">
           <div className="max-w-md">
             <h3 className="font-display text-lg font-semibold mb-1" style={{ color: 'var(--text-primary)' }}>
-              Central Park Alajuela
+              {localizedSiteName[locale]}
             </h3>
             <p className="text-xs mb-4" style={{ color: 'var(--text-muted)' }}>
               {t('officialResourcesTitle')}

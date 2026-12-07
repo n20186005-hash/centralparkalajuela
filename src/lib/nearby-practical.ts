@@ -111,3 +111,85 @@ export const nearbyStay = {
     fr: 'Pour un créneau matinal, cherchez un hébergement dans la région du Poás. En bus, logez à Alajuela et coordonnez la réservation avec le trajet.',
   },
 };
+
+// A practical question specific to each stop, separate from the shared visit checklist.
+export const nearbyExtraFAQ: Record<string, Record<NearbyLocale, [string, string]>> = {
+  'museo-juan-santamaria': {
+    es: ['¿Qué sala conviene ver primero?', 'Empieza por la exposición permanente de la Campaña Nacional y deja para el final las muestras temporales.'],
+    en: ['Which gallery should I see first?', 'Start with the permanent National Campaign exhibition and leave the temporary displays for the end.'],
+    zh: ['先看哪个展厅？', '先看国家战役常设展，了解事件顺序，再去看当期临时展览。'],
+    fr: ['Quelle salle voir en premier ?', 'Commencez par l’exposition permanente sur la Campagne nationale et gardez les expositions temporaires pour la fin.'],
+  },
+  catedral: {
+    es: ['¿Dónde espero si hay un oficio?', 'Cruza al Parque Central. Desde su borde este puedes ver las dos torres y volver al atrio al terminar el oficio.'],
+    en: ['Where can I wait during a service?', 'Cross to Central Park. From its east edge you can see both towers and return to the forecourt after the service.'],
+    zh: ['遇到礼拜时在哪里等？', '过街到中央公园，从公园东缘看双塔，礼拜结束后再回到前庭。'],
+    fr: ['Où attendre pendant un office ?', 'Traversez vers le parc central. Depuis son bord est, regardez les deux tours, puis revenez au parvis après l’office.'],
+  },
+  'mercado-municipal': {
+    es: ['¿Cómo encajo el mercado en la caminata?', 'Haz la parada al desayuno o al almuerzo. Si quieres comprar fruta para llevar, vuelve al final del recorrido.'],
+    en: ['How should I fit the market into the walk?', 'Stop for breakfast or lunch. If buying fruit to take away, return at the end of your walk.'],
+    zh: ['怎么把市场排进步行路线？', '在这里吃早餐或午餐。想买水果带走，可以在整段步行结束后再回来采购。'],
+    fr: ['Comment intégrer le marché à la promenade ?', 'Arrêtez-vous pour le petit-déjeuner ou le déjeuner. Pour emporter des fruits, revenez à la fin de votre parcours.'],
+  },
+  'teatro-municipal': {
+    es: ['¿Qué puedo ver si no hay función?', 'Desde la plaza Juan Santamaría se ve la fachada y su entrada. Añade el monumento como segunda parada.'],
+    en: ['What can I see between performances?', 'See the façade and entrance from Juan Santamaría Square, then add the monument as a second stop.'],
+    zh: ['没有演出时可以看什么？', '可从胡安·圣玛丽亚广场看剧院外观和入口，再步行到同一广场上的纪念雕像。'],
+    fr: ['Que voir entre les représentations ?', 'Regardez la façade et l’entrée depuis la place Juan Santamaría, puis faites une halte devant le monument.'],
+  },
+  'parque-juan-santamaria': {
+    es: ['¿La plaza y el museo se visitan juntos?', 'Sí. Ve al monumento junto al teatro y después vuelve hacia el lado norte del Parque Central para entrar al museo.'],
+    en: ['Can I visit the square and museum together?', 'Yes. See the monument by the theatre, then return to the north side of Central Park for the museum.'],
+    zh: ['广场和博物馆能一起逛吗？', '可以。先看剧院旁的纪念碑，再走回中央公园北侧参观博物馆。'],
+    fr: ['Peut-on visiter la place et le musée ensemble ?', 'Oui. Voyez le monument près du théâtre, puis revenez au nord du parc central pour le musée.'],
+  },
+  'centro-cultural': {
+    es: ['¿Qué hago entre dos actividades?', 'Cruza al Parque Central para observar el edificio completo o sigue en diagonal hacia el museo.'],
+    en: ['What can I do between events?', 'Cross to Central Park for a view of the whole building or continue diagonally toward the museum.'],
+    zh: ['两场活动之间可以去哪？', '过街到中央公园看文化中心的完整立面，或向对角方向走到博物馆。'],
+    fr: ['Que faire entre deux activités ?', 'Traversez vers le parc central pour voir tout le bâtiment ou continuez en diagonale vers le musée.'],
+  },
+  'iglesia-la-agonia': {
+    es: ['¿Cómo distingo el santuario de la catedral?', 'Busca el nombre Cristo de la Agonía en el mapa. La catedral está junto al Parque Central y es una parada distinta.'],
+    en: ['How do I distinguish the sanctuary from the cathedral?', 'Look for Christ of the Agony on the map. The cathedral is a separate stop beside Central Park.'],
+    zh: ['怎么区分圣所和主教座堂？', '地图上找基督苦难圣所。主教座堂位于中央公园旁，是另一站。'],
+    fr: ['Comment distinguer le sanctuaire de la cathédrale ?', 'Cherchez le Christ de l’Agonie sur la carte. La cathédrale est une autre halte, près du parc central.'],
+  },
+  'ermita-el-llano': {
+    es: ['¿Puedo planear una visita interior?', 'Incluye la ermita como parada exterior. Si quieres recorrer una nave, combina con la catedral en un horario de visita.'],
+    en: ['Should I plan on seeing the interior?', 'Include the chapel as an exterior stop. For a nave visit, pair it with the cathedral during visiting hours.'],
+    zh: ['行程要预留入内时间吗？', '把小教堂排作外观停留点。想参观教堂内部，可搭配主教座堂的开放时段。'],
+    fr: ['Faut-il prévoir une visite intérieure ?', 'Prévoyez une halte extérieure à la chapelle. Pour voir une nef, ajoutez la cathédrale pendant ses heures de visite.'],
+  },
+  'estadio-morera-soto': {
+    es: ['¿Qué hago si mi entrada marca otra puerta?', 'Rodea el estadio por las aceras públicas hasta encontrar la puerta de tu localidad antes de hacer fila.'],
+    en: ['What if my ticket lists a different gate?', 'Follow the public pavement around the stadium to the gate for your seating section before joining a queue.'],
+    zh: ['球票标了不同入口怎么办？', '沿球场外围的公共人行道找到票面入口，再到对应队伍排队。'],
+    fr: ['Que faire si mon billet indique une autre porte ?', 'Suivez le trottoir autour du stade jusqu’à la porte de votre tribune avant de rejoindre une file.'],
+  },
+  'iglesia-metalica-grecia': {
+    es: ['¿Qué conviene visitar primero en la ruta a Sarchí?', 'Empieza en el parque de Grecia para ver la iglesia de frente. Continúa a Sarchí después de mirar de cerca las placas.'],
+    en: ['What should I see first on the way to Sarchí?', 'Start in Grecia’s park for a front view of the church. Continue to Sarchí after looking at the panels up close.'],
+    zh: ['去萨尔奇之前先看哪里？', '先从格雷西亚中央公园看教堂正面，再走到前庭看金属板接缝，然后前往萨尔奇。'],
+    fr: ['Que voir en premier sur la route de Sarchí ?', 'Commencez au parc de Grecia pour voir l’église de face, puis approchez-vous des panneaux avant de partir pour Sarchí.'],
+  },
+  'carreta-gigante-sarchi': {
+    es: ['¿Qué detalle distingue la rueda de la caja?', 'En la rueda, los motivos se despliegan desde el centro. En la caja, sigue las bandas de color a lo largo de sus bordes.'],
+    en: ['How does the wheel decoration differ from the cart body?', 'On the wheel the pattern radiates from the centre. On the cart body, follow the bands of colour along the edges.'],
+    zh: ['轮面和车厢的彩绘有什么不同？', '轮面图案从中心放射出去，车厢则可以沿边框观察成条排列的颜色。'],
+    fr: ['En quoi le décor de la roue diffère-t-il de celui de la caisse ?', 'Sur la roue, les motifs rayonnent depuis le centre. Sur la caisse, observez les bandes colorées le long des bords.'],
+  },
+  'fabrica-carretas-eloy-alfaro': {
+    es: ['¿Cómo sé que llegué al taller y no a la plaza?', 'Usa la dirección al norte de Mutual Alajuela y busca el rótulo del taller Eloy Alfaro. La carreta gigante tiene su propia parada en el parque.'],
+    en: ['How do I know I am at the workshop and not the square?', 'Use the address north of Mutual Alajuela and look for the Eloy Alfaro workshop sign. The giant oxcart has its own stop in the park.'],
+    zh: ['怎么确认到的是工坊而不是广场？', '按地址走到 Mutual Alajuela 以北，找埃洛伊·阿尔法罗工坊的招牌。巨型牛车在公园里。'],
+    fr: ['Comment distinguer l’atelier de la place ?', 'Suivez l’adresse au nord de Mutual Alajuela et cherchez l’enseigne Eloy Alfaro. La charrette géante se trouve au parc.'],
+  },
+  'volcan-poas': {
+    es: ['¿Qué turno elijo si voy en autobús?', 'Cruza primero el horario de salida y regreso con las indicaciones del SINAC, y compra el turno de entrada después.'],
+    en: ['Which admission slot should I book if I take the bus?', 'Check the outbound and return buses against SINAC’s travel guidance before reserving your entry slot.'],
+    zh: ['坐公交该预约哪个时段？', '先把去程和回程班次与 SINAC 的到达说明对照，再预约匹配的入园时段。'],
+    fr: ['Quel créneau réserver si je viens en bus ?', 'Vérifiez les trajets aller et retour à partir des indications du SINAC, puis réservez le créneau correspondant.'],
+  },
+};

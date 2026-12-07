@@ -1,10 +1,11 @@
 'use client';
 
+import { localizedSiteName } from '@/lib/site-language';
 import { useLocale } from 'next-intl';
 import LanguageToggle from './LanguageToggle';
 
 export default function TopicTopBar({ detailPath }: { detailPath?: string }) {
-  const locale = useLocale();
+  const locale = useLocale() as keyof typeof localizedSiteName;
   return (
     <header
       className="sticky top-0 z-50"
@@ -16,7 +17,7 @@ export default function TopicTopBar({ detailPath }: { detailPath?: string }) {
           className="font-display text-lg font-semibold tracking-tight"
           style={{ color: 'var(--text-primary)' }}
         >
-          Central Park Alajuela
+          {localizedSiteName[locale]}
         </a>
         <LanguageToggle detailPath={detailPath} />
       </div>
