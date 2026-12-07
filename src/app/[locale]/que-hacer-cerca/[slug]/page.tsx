@@ -107,7 +107,7 @@ export default async function AttractionPage({ params }: Props) {
           <h2 className="font-display text-2xl font-semibold">{copy.about} {name}</h2>
           {place.operator && <p className="mt-3"><strong>{labels.operator}</strong> · {place.operator}</p>}
           {context && <p className="mt-3 leading-relaxed">{context}</p>}
-          <p className="mt-3 leading-relaxed">{type} · {location}</p>
+          <p className="mt-3 leading-relaxed">{history} {access}</p>
           <a className="mt-3 inline-block text-sm underline" href={place.managementSource ?? place.source}>{labels.source}</a>
         </section>
         <GuideSection title={labels.info}>
@@ -136,6 +136,7 @@ export default async function AttractionPage({ params }: Props) {
         </GuideSection>
         <GuideSection title={copy.history}>
           <p>{history}</p>
+          <p className="mt-2">{features}</p>
         </GuideSection>
         <section className="mt-8">
           <h2 className="font-display text-2xl font-semibold">{copy.route}</h2>
