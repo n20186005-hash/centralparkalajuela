@@ -79,7 +79,7 @@ function FacilityIcon({ id }: { id: string }) {
 
 /**
  * Neutral, category-based overview of everyday services around the park.
- * This is a non-profit, science-and-education site: we never recommend
+ * This is an independent science-and-education guide: we never recommend
  * specific businesses, only the types of services that are typically available.
  */
 export default function FacilitiesSection() {

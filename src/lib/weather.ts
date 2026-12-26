@@ -1,19 +1,3 @@
-/**
- * Weather data layer (Open-Meteo). No API key required.
- *
- * NOTE: The site is statically exported, so the Server Component that calls
- * `fetchWeather()` fetches once at build time and bakes the result into the
- * HTML. The <WeatherLive /> client widget then re-fetches in the browser so
- * visitors always see fresh, real-time data. If the site is later hosted on a
- * Node server, the same Server Component fetch also works out of the box.
- */
-
-export const WEATHER_PARK = {
-  lat: 10.0164835,
-  lon: -84.213869,
-  timezone: 'America/Costa_Rica',
-};
-
 export type WeatherCategory =
   | 'clear'
   | 'partly'
@@ -64,53 +48,22 @@ export function weatherCategory(code: number | null | undefined): WeatherCategor
   return 'cloudy';
 }
 
-function buildUrl(): string {
-  const p = new URLSearchParams({
-    latitude: String(WEATHER_PARK.lat),
-    longitude: String(WEATHER_PARK.lon),
-    current:
-      'temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,wind_speed_10m,uv_index',
-    daily:
-      'weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,uv_index_max',
-    timezone: WEATHER_PARK.timezone,
-    forecast_days: '7',
-    wind_speed_unit: 'kmh',
-  });
-  return `https://api.open-meteo.com/v1/forecast?${p.toString()}`;
-}
-
-const num = (v: unknown): number | null => (typeof v === 'number' && isFinite(v) ? v : null);
-
-export async function fetchWeather(timeoutMs = 8000): Promise<WeatherData | null> {
-  try {
-    const res = await fetch(buildUrl(), {
-      cache: 'force-cache',
-      signal: typeof AbortSignal.timeout === 'function' ? AbortSignal.timeout(timeoutMs) : undefined,
-    });
-    if (!res.ok) return null;
-    const j = await res.json();
-    const cur = j?.current ?? {};
-    const daily = j?.daily ?? {};
-    const times: unknown[] = daily.time ?? [];
-    const days: WeatherDay[] = times.map((date, i) => ({
-      date: String(date),
-      code: num(daily.weather_code?.[i]),
-      tmax: num(daily.temperature_2m_max?.[i]),
-      tmin: num(daily.temperature_2m_min?.[i]),
-      precip: num(daily.precipitation_probability_max?.[i]),
-      uv: num(daily.uv_index_max?.[i]),
-    }));
-    return {
-      temp: num(cur.temperature_2m),
-      feels: num(cur.apparent_temperature),
-      humidity: num(cur.relative_humidity_2m),
-      wind: num(cur.wind_speed_10m),
-      uv: num(cur.uv_index),
-      code: num(cur.weather_code),
-      isDay: cur.is_day === 1,
-      days,
-    };
-  } catch {
-    return null;
+export const forecastUrl = "https://www.imn.ac.cr/es/web/imn/reporte-pronostico-regional";
+export const forecastCopy = {
+  "es": {
+    "label": "Pronóstico del IMN para el Valle Central",
+    "privacy": "Este sitio no consulta automáticamente datos meteorológicos. Si abrís el pronóstico externo, se aplica la política de privacidad del sitio de destino."
+  },
+  "en": {
+    "label": "IMN weather forecast for the Central Valley",
+    "privacy": "This site does not automatically request weather data. The destination’s privacy policy applies when you open the external forecast."
+  },
+  "zh": {
+    "label": "哥斯达黎加气象局：中央谷地预报",
+    "privacy": "本站不会自动请求天气数据。打开外部预报后，适用目标网站的隐私政策。"
+  },
+  "fr": {
+    "label": "Prévisions de l’IMN pour la vallée centrale",
+    "privacy": "Ce site ne récupère pas automatiquement de données météo. Si vous ouvrez le lien externe, la politique de confidentialité du site de destination s’applique."
   }
-}
+};

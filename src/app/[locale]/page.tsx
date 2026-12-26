@@ -23,7 +23,6 @@ import FAQSection from '@/components/FAQSection';
 import SourcesSection from '@/components/SourcesSection';
 import MapEmbed from '@/components/MapEmbed';
 import Footer from '@/components/Footer';
-import { fetchWeather } from '@/lib/weather';
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -125,7 +124,6 @@ export default async function HomePage({
     })),
   };
   // Server-side weather snapshot: fetched and cached during page generation.
-  const weatherInitial = await fetchWeather();
 
   return (
     <>
@@ -137,7 +135,7 @@ export default async function HomePage({
       <main>
         <Hero />
         <Intro />
-        <WeatherSection initial={weatherInitial} />
+        <WeatherSection />
         <BasicInfo />
         <HistoryTimeline />
         <Legends />

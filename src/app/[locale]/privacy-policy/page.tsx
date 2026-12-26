@@ -1,3 +1,4 @@
+import { forecastCopy } from '@/lib/weather';
 import { setRequestLocale } from 'next-intl/server';
 import { useTranslations, useLocale, useMessages } from 'next-intl';
 import type { Metadata } from 'next';
@@ -58,6 +59,7 @@ function PrivacyContent() {
         <div className="w-12 h-0.5 mb-10" style={{ background: 'var(--accent)' }} />
 
         <div className="space-y-8">
+          <p>{(forecastCopy[locale as keyof typeof forecastCopy] ?? forecastCopy.es).privacy}</p>
           {sections.map((section, i) => (
             <div key={i}>
               <h2 className="font-display text-xl font-semibold mb-3" style={{ color: 'var(--text-primary)' }}>
