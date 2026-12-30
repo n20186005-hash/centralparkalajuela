@@ -73,6 +73,9 @@ export default async function CercaPage({
 
         <section className="mx-auto max-w-5xl px-4 pb-8 sm:px-6">
           <h2 className="font-display mb-4 text-2xl font-bold">{nearbyLabels[locale].directory}</h2>
+          <a href={`/${locale}/travel-map`} className="block py-3 text-lg font-semibold underline" style={{ color: 'var(--accent)' }}>
+            {({ es: 'Mapa de Alajuela · 5 rutas', en: 'Alajuela travel map · 5 routes', zh: '阿拉胡埃拉旅行地图 · 五条路线', fr: 'Carte d’Alajuela · 5 circuits' })[locale]}
+          </a>
           {nearbyRoutes.map(({ id, visits }) => (
             <section key={id} id={id} className="mt-6">
               <h3 className="font-display text-xl font-semibold">{visits[locale][0]}</h3>

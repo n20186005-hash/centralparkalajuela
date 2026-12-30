@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '',
     '/horario-como-llegar',
     nearbyPath,
+    '/travel-map',
     '/fotos',
     '/privacy-policy',
     '/terms-of-service',

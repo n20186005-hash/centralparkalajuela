@@ -33,6 +33,9 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
+  // Independent static guides must never fall back to a cached home page.
+  if (/^\/(?:es|en|zh|fr)\/travel-map(?:\.html|\/index\.html)?\/?$/.test(url.pathname)) return;
+
   // Navigations: network-first with offline fallback.
   if (request.mode === 'navigate') {
     event.respondWith(
